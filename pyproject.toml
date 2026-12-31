@@ -1,0 +1,27 @@
+[project]
+name = "mujoco-continuous-rl"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "yu8867", email = "yu8867ki0217@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "gymnasium[mujoco]>=1.4.0",
+    "mujoco>=4.2.0",
+    "pillow>=13.0.0",
+    "stable-baselines3[extra]>=2.9.2",
+    "tensorboard>=2.22.0",
+    "torch>=2.16.0",
+]
+
+[project.scripts]
+mujoco-continuous-rl = "mujoco_continuous_rl:main"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv]
+package = false
