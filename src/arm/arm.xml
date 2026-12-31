@@ -1,0 +1,36 @@
+<mujoco model="arm3d">
+  <option timestep="0.005"/>
+  <default>
+    <joint armature="0.02"/>
+  </default>
+  <worldbody>
+    <light pos="0 -1 2" dir="0 0.5 -1"/>
+    <geom name="floor" type="plane" size="1 1 0.1" rgba="0.85 0.85 0.85 1"/>
+    <geom name="column" type="cylinder" fromto="0 0 0 0 0 0.17" size="0.05" rgba="0.4 0.4 0.4 1" contype="0" conaffinity="0"/>
+
+    <body name="base" pos="0 0 0.2">
+      <joint name="yaw" type="hinge" axis="0 0 1" damping="0.3"/>
+      <geom type="sphere" size="0.05" mass="0.2" rgba="0.3 0.3 0.3 1" contype="0" conaffinity="0"/>
+
+      <body name="link1">
+        <joint name="shoulder" type="hinge" axis="0 1 0" damping="0.5" limited="true" range="-100 100"/>
+        <geom type="capsule" fromto="0 0 0 0 0 0.3" size="0.03" mass="0.3" rgba="0.2 0.4 0.8 1"/>
+
+        <body name="link2" pos="0 0 0.3">
+          <joint name="elbow" type="hinge" axis="0 1 0" damping="0.3" limited="true" range="-150 150"/>
+          <geom type="capsule" fromto="0 0 0 0 0 0.3" size="0.025" mass="0.3" rgba="0.9 0.5 0.1 1"/>
+          <site name="tip" pos="0 0 0.3" size="0.035" rgba="0.2 0.7 0.3 1"/>
+        </body>
+      </body>
+    </body>
+
+    <body name="target" mocap="true">
+      <geom type="sphere" size="0.04" rgba="1 0.2 0.2 1" contype="0" conaffinity="0"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <motor joint="yaw" gear="2" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor joint="shoulder" gear="5" ctrllimited="true" ctrlrange="-1 1"/>
+    <motor joint="elbow" gear="2" ctrllimited="true" ctrlrange="-1 1"/>
+  </actuator>
+</mujoco>
