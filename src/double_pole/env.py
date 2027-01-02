@@ -57,12 +57,15 @@ class DoublePoleEnv(gym.Env):
         upright_bonus = np.exp(-2.0 * (np.sin(angle1) ** 2 + np.sin(abs_angle2) ** 2)) * (tip_height > 0.8)
 
         center_penalty = 0.05 * (x ** 2)
-        ctrl_penalty = 0.005 * (u ** 2)
+        ctrl_penalty = 0.001 * (u ** 2)
         vel_penalty = 0.001 * (w1 ** 2 + w2 ** 2)
 
         reward = float(tip_height + upright_bonus - center_penalty - ctrl_penalty - vel_penalty)
-        self.total += reward
 
-        terminated = bool(abs(x) > 1.5) # 1.5m以上は終了
+        terminated = bool(abs(x) > 1.8)
+        if terminated:
+            reward -= 5.0
+
+        self.total += reward
         truncated  = self.steps >= self.max_steps
         return self._obs(), reward, terminated, truncated
