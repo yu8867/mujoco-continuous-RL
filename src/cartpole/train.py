@@ -116,7 +116,8 @@ for i in range(1, TOTAL_STEPS // steps_per_iter + 1):
             actor_loss = -1 * torch.min(ratio * adv, torch.clip(ratio, 1-EPSILON, 1+EPSILON) * adv).mean()
 
             # critic loss
-            # L_{critic} = MSE(V(s'), V(s))
+            # L_{critic} = MSE(R(t), V(s))
+            # R_t = A_t + V(s_t)
             critic_loss = F.mse_loss(b_returns[idx], net.value(b_obs[idx]))
 
             loss = actor_loss + critic_loss * 0.5
