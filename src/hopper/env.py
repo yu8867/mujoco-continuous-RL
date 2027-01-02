@@ -14,6 +14,14 @@ class Hopper:
         self.env.reset(seed=seed)
         self.steps = 0
         self.total = 0.0
+
+    @property
+    def model(self):
+        return self.env.unwrapped.model
+
+    @property
+    def data(self):
+        return self.env.unwrapped.data
     
     def reset(self):
         obs, _ = self.env.reset()

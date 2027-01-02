@@ -4,23 +4,26 @@ import mujoco
 import torch
 from PIL import Image
 
-from env import Arm3DEnv
+from env import Hopper
 from network import ActorCritic
 
 HERE = Path(__file__).parent
 
-env = Arm3DEnv()
-net = ActorCritic(Arm3DEnv.obs_dim, Arm3DEnv.act_dim)
-net.load_state_dict(torch.load(f"src/arm/models/arm.pth"))
+env = Hopper()
+net = ActorCritic(Hopper.obs_dim, Hopper.act_dim)
+net.load_state_dict(torch.load("src/hopper/models/hopper.pth"))
 
 renderer = mujoco.Renderer(env.model, height=480, width=640)
 
-# カメラ: 台車を正面から見る
+# カメラ: Hopper の胴体(torso)を横から追従する
 camera = mujoco.MjvCamera()
-camera.lookat[:] = [0, 0, 1]  # 見る場所(レールの中央)
-camera.distance = 4.0         # 距離
-camera.azimuth = 90           # 横方向の向き
-camera.elevation = -10        # 少し見下ろす
+camera.type = mujoco.mjtCamera.mjCAMERA_TRACKING
+camera.trackbodyid = mujoco.mj_name2id(
+    env.model, mujoco.mjtObj.mjOBJ_BODY, "torso"
+)
+camera.distance = 3.5   # 距離
+camera.azimuth = 90     # 真横から見る角度
+camera.elevation = -10  # 少し見下ろす
 
 frames = []
 obs, done = env.reset(), False
