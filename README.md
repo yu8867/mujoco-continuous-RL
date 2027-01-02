@@ -111,21 +111,25 @@ $$
 
 ### アドバンテージの正規化
 ミニバッチ内で平均 0、分散 1 に揃える
+
 $$
 \hat{A}^{GAE}_t \leftarrow \frac{\hat{A}^{GAE}_t - \mu}{\sigma + 10^{-8}}
 $$
 
 ### Actor の損失
 クリップした代理目的を最大化
+
 $$
 L^{\mathrm{actor}}_\theta = \mathbb{E}_t\bigl[\min\bigl(r_t(\theta)\hat{A}^{GAE}_t,\ \mathrm{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}^{GAE}_t\bigr)\bigr]
 $$
 
 ### Critic の損失
 収益のターゲットは GAE と価値の和
+
 $$
 R_t = \hat{A}^{GAE}_t + V(s_t)
 $$
+
 $$
 L^{\mathrm{critic}}_\theta = \mathrm{MSE}(R_t,\ V(s_t))
 $$
